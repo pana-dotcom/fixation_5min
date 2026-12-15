@@ -95,6 +95,25 @@ body {
     user-select: none;
     -webkit-user-select: none;
 }
+
+/*
+注視点の下に表示する説明文
+*/
+#fixationInstruction {
+ position: absolute;
+ left: 50%;
+ top: calc(25% + 150px);
+ transform: translateX(-50%);
+ display: none;
+ color: #111;
+ font-family: Arial, sans-serif;
+ font-size: 28px;
+ font-weight: bold;
+ white-space: nowrap;
+ user-select: none;
+ -webkit-user-select: none;
+}
+
 </style>
 </head>
 
@@ -105,8 +124,9 @@ body {
 </div>
 
 <div id="fixation">✖</div>
-
+<div id="fixationInstruction">注視点を見て待機してください</div>
 <div id="endMessage">終了</div>
+
 
 <script>
 'use strict';
@@ -151,6 +171,9 @@ const fixation =
 
 const endMessage =
     document.getElementById("endMessage");
+
+const fixationInstruction =
+ document.getElementById("fixationInstruction");
 
 /* ==================================================
    状態
@@ -477,6 +500,8 @@ async function startFixation() {
     fixation.style.display =
         "flex";
 
+    fixationInstruction.style.display = "block";
+
     /*
     画面消灯防止を開始します。
     取得に失敗しても注視点表示は続行します。
@@ -508,6 +533,8 @@ function endFixation() {
 
     fixation.style.display =
         "none";
+
+    fixationInstruction.style.display = "none";
 
     endMessage.style.display =
         "block";
