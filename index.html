@@ -87,8 +87,10 @@ body {
     color: #111;
 
     font-family: Arial, sans-serif;
-    font-size: 64px;
+    font-size: 28px;
     font-weight: bold;
+    line-height: 1.8;
+    text-align: center;
 
     white-space: nowrap;
 
@@ -100,18 +102,24 @@ body {
 注視点の下に表示する説明文
 */
 #fixationInstruction {
- position: absolute;
- left: 50%;
- top: calc(25% + 150px);
- transform: translateX(-50%);
- display: none;
- color: #111;
- font-family: Arial, sans-serif;
- font-size: 28px;
- font-weight: bold;
- white-space: nowrap;
- user-select: none;
- -webkit-user-select: none;
+    position: absolute;
+
+    left: 50%;
+    top: calc(25% + 150px);
+    transform: translateX(-50%);
+
+    display: none;
+
+    color: #111;
+
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 </style>
@@ -124,8 +132,16 @@ body {
 </div>
 
 <div id="fixation">✖</div>
-<div id="fixationInstruction">注視点を見て待機してください</div>
-<div id="endMessage">終了</div>
+
+<div id="fixationInstruction">
+    注視点を見て待機してください
+</div>
+
+<div id="endMessage">
+    終了しました。<br><br>
+    Teamsチャットに”いいねマーク”を押し、<br>
+    次の指示をお待ちください。
+</div>
 
 
 <script>
@@ -173,7 +189,7 @@ const endMessage =
     document.getElementById("endMessage");
 
 const fixationInstruction =
- document.getElementById("fixationInstruction");
+    document.getElementById("fixationInstruction");
 
 /* ==================================================
    状態
@@ -500,7 +516,8 @@ async function startFixation() {
     fixation.style.display =
         "flex";
 
-    fixationInstruction.style.display = "block";
+    fixationInstruction.style.display =
+        "block";
 
     /*
     画面消灯防止を開始します。
@@ -534,8 +551,12 @@ function endFixation() {
     fixation.style.display =
         "none";
 
-    fixationInstruction.style.display = "none";
+    fixationInstruction.style.display =
+        "none";
 
+    /*
+    終了メッセージを表示します。
+    */
     endMessage.style.display =
         "block";
 
@@ -565,6 +586,7 @@ document.addEventListener(
         void startFixation();
     }
 );
+
 </script>
 
 </body>
